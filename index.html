@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>P58 × The Turkish Barber | Spatial UI Experience</title>
+  <meta name="description" content="Spatial 3D UI Experience for P58 & The Turkish Barber Newcastle upon Tyne. 8 Ridley Pl, NE1 8JW. Rated 4.9★ with 60 reviews.">
+
+  <!-- Google Fonts matching exact reference typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fullscreen 9:16 Environmental Scene Wrapper -->
+  <div class="viewport-canvas-container" id="sceneContainer">
+    
+    <!-- Cinematic Mountain Desert Landscape Background -->
+    <div class="desert-sky"></div>
+    <div class="sun-flare"></div>
+    <div class="mountain-back-layer"></div>
+    <div class="mountain-mid-layer"></div>
+    <div class="mountain-fore-layer"></div>
+    <div class="desert-dust-particles"></div>
+
+    <!-- Top Environment Ambient Header Label (Exact Reference) -->
+    <div class="vr-ambient-label">
+      <div class="sparkle-icon">✦</div>
+      <div class="vr-text-col">
+        <span class="vr-line-1">VR Experience</span>
+        <span class="vr-line-2">Interface design of ecommerce</span>
+        <span class="vr-line-3">The Turkish Barber • 8 Ridley Pl, Newcastle (4.9★)</span>
+      </div>
+    </div>
+
+    <!-- Floating Master Spatial Glass Panel (Exact Reference Proportions) -->
+    <div class="spatial-master-panel" id="spatialPanel">
+      
+      <!-- Top Navigation Bar Inside Glass Panel -->
+      <div class="panel-nav-bar">
+        <!-- Left Nav Group -->
+        <div class="nav-group-left">
+          <button class="nav-circle-btn sparkle-btn" title="Explore" onclick="toggleThemeExperience()">
+            <span>✦</span>
+          </button>
+          <button class="nav-pill-btn" onclick="openInfoModal('about')">About</button>
+          <button class="nav-pill-btn" onclick="openInfoModal('guides')">Guides</button>
+          <button class="nav-pill-btn shop-pill" onclick="openBookingModal()">
+            <span>Shop</span>
+            <i data-lucide="arrow-up-right" class="tiny-arrow"></i>
+          </button>
+        </div>
+
+        <!-- Right Nav Group -->
+        <div class="nav-group-right">
+          <button class="nav-circle-btn" title="Search" onclick="triggerSearch()">
+            <i data-lucide="search"></i>
+          </button>
+          <button class="nav-circle-btn" title="Price List & Services" onclick="openPriceListModal()">
+            <i data-lucide="shopping-bag"></i>
+          </button>
+          <button class="nav-circle-btn profile-btn" title="The Turkish Barber Ridley Pl" onclick="openShopInfoModal()">
+            <img src="shop-front.jpg" alt="Barber Profile" class="nav-avatar-img">
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content Split Grid -->
+      <div class="bento-content-body">
+        
+        <!-- ================= LEFT WHITE SECTION (PS8 / STORE CARD) ================= -->
+        <div class="bento-left-column">
+          
+          <!-- Top Light Card (PS8 Brand Card) -->
+          <div class="card-p58-header">
+            <div class="p58-top-row">
+              <div class="p58-logo-title">
+                <span class="logo-bold" id="brandLogoText">P58</span>
+              </div>
+              <button class="pill-dark-about" onclick="openShopInfoModal()">
+                <span>About P58</span>
+                <span class="pill-plus-sym">+</span>
+              </button>
+            </div>
+
+            <div class="p58-bottom-metadata">
+              <div class="meta-col-left">
+                <div class="meta-line">
+                  <i data-lucide="globe" class="tiny-meta-icon"></i>
+                  <strong>P58 Marketplace</strong>
+                </div>
+                <span class="meta-sub">ONLY TOP BRANDS</span>
+              </div>
+              <div class="meta-col-right">
+                <span class="meta-headline">Trekking and outdoor clothing</span>
+                <span class="meta-sub">FW COLLECTION</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lower-Left 2 Side-by-Side Image Cards -->
+          <div class="cards-duo-row">
+            
+            <!-- First Card: New Collection (Mountain / Shop Front) -->
+            <div class="duo-card card-mountain" onclick="switchProduct(0)">
+              <div class="duo-card-header">
+                <span>New collection</span>
+              </div>
+              <div class="duo-card-media" style="background-image: url('shop-front.jpg');">
+                <div class="nike-glow-logo">
+                  <span class="swoosh-svg">✔</span>
+                </div>
+              </div>
+              <button class="duo-card-plus" title="View Collection">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+
+            <!-- Second Card: Future by Nike (Sneakers / Barber Customer Cut) -->
+            <div class="duo-card card-sneakers" onclick="switchProduct(1)">
+              <div class="duo-card-header">
+                <span>Future by Nike</span>
+              </div>
+              <div class="duo-card-media" style="background-image: url('customer-cut.png');">
+                <div class="tech-tag-pill">NEW TECHNOLOGY</div>
+              </div>
+              <button class="duo-card-plus" title="View Technology">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ================= RIGHT PRODUCT SECTION (BACKPACK SHOWCASE) ================= -->
+        <div class="bento-right-column" id="productPanel">
+          
+          <!-- Top Tag & Headlines -->
+          <div class="product-headline-block">
+            <div class="new-in-tag">NEW IN</div>
+            <h2 class="product-title" id="productTitle">Backpack</h2>
+            <div class="product-brand-subtitle" id="productBrand">Jack Wolfskin</div>
+            
+            <!-- Utility Circular Size Badges -->
+            <div class="size-badges-row">
+              <span class="size-circle active" onclick="selectSize(this, 'M')">M</span>
+              <span class="size-circle" onclick="selectSize(this, 'L')">L</span>
+            </div>
+          </div>
+
+          <!-- Center 3D Floating Product Render Area -->
+          <div class="product-3d-stage">
+            <div class="product-render-box" id="product3DWrapper">
+              <!-- Rendered 3D Backpack Graphic Component -->
+              <div class="backpack-render-3d" id="backpackObject">
+                <div class="bp-top-hood"></div>
+                <div class="bp-main-body">
+                  <div class="bp-strap-left"></div>
+                  <div class="bp-strap-right"></div>
+                  <div class="bp-center-buckle"></div>
+                  <div class="bp-front-pocket"></div>
+                </div>
+                <div class="bp-bottom-base"></div>
+                <div class="bp-shadow-soft"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertical Floating Product Selector (Far Right) -->
+          <div class="product-vertical-selector">
+            <div class="thumb-capsule active" onclick="switchProduct(0)" title="Hiking Backpack">
+              <div class="thumb-preview thumb-bp"></div>
+              <span class="thumb-indicator"></span>
+            </div>
+            <div class="thumb-capsule" onclick="switchProduct(1)" title="Tactical Pack">
+              <div class="thumb-preview thumb-tactical"></div>
+              <span class="thumb-indicator"></span>
+            </div>
+            <div class="thumb-capsule" onclick="switchProduct(2)" title="Turkish Grooming Kit">
+              <div class="thumb-preview thumb-barber"></div>
+              <span class="thumb-indicator"></span>
+            </div>
+          </div>
+
+          <!-- Bottom Product Controls -->
+          <div class="product-bottom-controls">
+            <!-- Left / Right Navigation Pill -->
+            <div class="pagination-pill">
+              <button class="nav-arr-btn" onclick="prevProduct()" title="Previous Product">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <button class="nav-arr-btn" onclick="nextProduct()" title="Next Product">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+
+            <!-- Large Outlined Plus Circle Button -->
+            <button class="large-action-circle" onclick="openBookingModal()" title="Add to Cart / Book Appointment">
+              <i data-lucide="plus"></i>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom Floating Spatial Control Pill (Exact Reference Position) -->
+    <div class="bottom-spatial-pill">
+      <div class="bottom-pill-left">
+        <span class="pill-bold-logo">+ P58</span>
+        <span class="pill-sub-txt">Test products as a 3D objects in our P58 universe • 8 Ridley Pl, NE1 8JW (+447367016742)</span>
+      </div>
+      <button class="pill-action-btn" onclick="openPriceListModal()">
+        <span>3d products</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================= MODALS & POPUPS ================= -->
+
+  <!-- 1. The Turkish Barber Official Price List & Menu Modal -->
+  <div class="spatial-modal-backdrop" id="priceModal" onclick="closeModalOnBackdrop(event, 'priceModal')">
+    <div class="spatial-modal-box glass-modal">
+      <div class="modal-top-bar">
+        <div>
+          <span class="modal-badge-label">OFFICIAL SERVICE MENU</span>
+          <h3 class="modal-heading">The Turkish Barbers Price List</h3>
+        </div>
+        <button class="close-x-btn" onclick="closeModal('priceModal')">&times;</button>
+      </div>
+
+      <div class="menu-image-container">
+        <img src="price-list.png" alt="The Turkish Barbers Official Price List" class="price-list-img">
+      </div>
+
+      <div class="modal-bottom-actions">
+        <a href="tel:+447367016742" class="modal-btn btn-call">
+          <i data-lucide="phone"></i> Call +44 7367 016742
+        </a>
+        <button class="modal-btn btn-book" onclick="closeModal('priceModal'); openBookingModal();">
+          <i data-lucide="calendar"></i> Book Chair Online
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Shop Details & Google Reviews Modal -->
+  <div class="spatial-modal-backdrop" id="shopModal" onclick="closeModalOnBackdrop(event, 'shopModal')">
+    <div class="spatial-modal-box glass-modal">
+      <div class="modal-top-bar">
+        <div>
+          <span class="modal-badge-label">8 RIDLEY PL, NEWCASTLE UPON TYNE</span>
+          <h3 class="modal-heading">The Turkish Barber</h3>
+        </div>
+        <button class="close-x-btn" onclick="closeModal('shopModal')">&times;</button>
+      </div>
+
+      <div class="shop-gallery-grid">
+        <img src="shop-front.jpg" alt="Shop Front with Turkish Evil Eye" class="gallery-photo">
+        <img src="customer-cut.png" alt="Precision Barber Hair Cut" class="gallery-photo">
+      </div>
+
+      <div class="shop-info-stats">
+        <div class="stat-box">
+          <strong>4.9 ★★★★★</strong>
+          <span>60 Verified Google Reviews</span>
+        </div>
+        <div class="stat-box">
+          <strong>Open 7 Days</strong>
+          <span>Mon-Sat 9am-8pm | Sun 10am-6:30pm</span>
+        </div>
+      </div>
+
+      <p class="shop-bio-text">
+        Located at 8 Ridley Pl, Newcastle upon Tyne NE1 8JW. Master hot towel straight razor shaves, skin fades, beard sculpting, ear & nose waxing, and threading.
+      </p>
+
+      <div class="modal-bottom-actions">
+        <a href="https://maps.google.com/?q=8+Ridley+Pl,+Newcastle+upon+Tyne+NE1+8JW,+United+Kingdom" target="_blank" rel="noopener noreferrer" class="modal-btn btn-call">
+          <i data-lucide="navigation"></i> Google Maps Directions
+        </a>
+        <a href="https://wa.me/447367016742?text=Hello%20The%20Turkish%20Barber,%20I%20would%20like%20to%20book%20an%20appointment!" target="_blank" rel="noopener noreferrer" class="modal-btn btn-whatsapp">
+          <i data-lucide="message-circle"></i> Direct WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Chair Booking & Instant WhatsApp Modal -->
+  <div class="spatial-modal-backdrop" id="bookingModal" onclick="closeModalOnBackdrop(event, 'bookingModal')">
+    <div class="spatial-modal-box glass-modal">
+      <div class="modal-top-bar">
+        <div>
+          <span class="modal-badge-label">INSTANT APPOINTMENT</span>
+          <h3 class="modal-heading">Reserve Your Chair</h3>
+        </div>
+        <button class="close-x-btn" onclick="closeModal('bookingModal')">&times;</button>
+      </div>
+
+      <form id="instantBookingForm" onsubmit="submitInstantBooking(event)">
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" id="custName" required placeholder="e.g. Alex Henderson" class="spatial-input">
+        </div>
+
+        <div class="form-duo-row">
+          <div class="form-field">
+            <label>Phone Number</label>
+            <input type="tel" id="custPhone" required placeholder="+44 7123 456789" class="spatial-input">
+          </div>
+          <div class="form-field">
+            <label>Preferred Date</label>
+            <input type="date" id="custDate" required class="spatial-input">
+          </div>
+        </div>
+
+        <div class="form-duo-row">
+          <div class="form-field">
+            <label>Time Slot</label>
+            <select id="custTime" class="spatial-input">
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>01:00 PM</option>
+              <option>02:00 PM</option>
+              <option>03:00 PM</option>
+              <option>04:00 PM</option>
+              <option>05:00 PM</option>
+              <option>06:00 PM</option>
+              <option>07:00 PM</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Service (From Official Menu)</label>
+            <select id="custService" class="spatial-input">
+              <option>Skin Fade (£12)</option>
+              <option>Full Service Combo (£23)</option>
+              <option>Haircut, Wet Shave & Hot Towel (£22)</option>
+              <option>Student Haircut (£10)</option>
+              <option>Adult Haircut (£11)</option>
+              <option>Wet Shave & Hot Towel (£13)</option>
+              <option>Beard Trim with Razor (£9)</option>
+              <option>P58 Tactical Hiking Backpack (£145.00)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="modal-btn btn-whatsapp full-width-btn">
+          <i data-lucide="send"></i> Confirm via WhatsApp (+447367016742)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
